@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-the-face-report"
+version = "1.0.0"
+description = "Reusable Django app for offline face shape classification (81-path proportion guide), eyewear/haircut/beard style guides, template tags, JSON endpoints, and 2.05M-analysis reference statistics."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Taro Schenker", email = "contact@thefacereport.com" }]
+keywords = [
+    "django",
+    "face-shape",
+    "eyewear",
+    "style-finder",
+    "hairstyles",
+    "template-tags",
+    "proportions",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+]
+dependencies = ["Django>=4.2"]
+
+[project.urls]
+Homepage = "https://thefacereport.com/"
+Documentation = "https://thefacereport.com/developers"
+Repository = "https://github.com/TaroSchenker/django-the-face-report"
+Issues = "https://github.com/TaroSchenker/django-the-face-report/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+the_face_report = ["data/*.json", "templates/the_face_report/*.html"]

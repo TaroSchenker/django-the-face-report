@@ -1,0 +1,54 @@
+{% if shape %}
+<article class="tfr-shape-guide" data-tfr-shape="{{ shape.shape }}">
+  <header class="tfr-shape-guide__header">
+    <h2>{{ shape.label }} Face Shape Style Guide</h2>
+    <p>{{ shape.description }}</p>
+    <p class="tfr-shape-guide__share">Observed share: {{ shape.share_percent }}% across 2,048,842 analyses (Aug&ndash;Oct 2026).</p>
+  </header>
+
+  <section class="tfr-shape-guide__eyewear">
+    <h3>Eyewear</h3>
+    <p><strong>Best frames:</strong> {{ shape.eyewear.best|join:", " }}</p>
+    <p><strong>Avoid:</strong> {{ shape.eyewear.avoid|join:", " }}</p>
+    <p>{{ shape.eyewear.why }}</p>
+  </section>
+
+  <section class="tfr-shape-guide__hairstyles">
+    <h3>Hairstyles</h3>
+    <p><strong>Balancing principle:</strong> {{ shape.hairstyles.principle }}</p>
+    <h4>Women</h4>
+    <ul>
+      {% for cut in shape.hairstyles.women %}
+        <li><strong>{{ cut.name }}</strong> &mdash; {{ cut.why }}</li>
+      {% endfor %}
+    </ul>
+    <h4>Men</h4>
+    <ul>
+      {% for cut in shape.hairstyles.men %}
+        <li><strong>{{ cut.name }}</strong> &mdash; {{ cut.why }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="tfr-shape-guide__beards">
+    <h3>Beards</h3>
+    <p><strong>Goal:</strong> {{ shape.beards.goal }}</p>
+    <ul>
+      {% for style in shape.beards.best %}
+        <li><strong>{{ style.name }}</strong> &mdash; {{ style.why }}</li>
+      {% endfor %}
+    </ul>
+    <p><strong>Avoid:</strong> {{ shape.beards.avoid }}</p>
+  </section>
+
+  <footer class="tfr-shape-guide__links">
+    <a href="{{ shape.guides.eyewear }}" target="_blank" rel="noopener noreferrer">Glasses for {{ shape.label }} Face</a>
+    &middot;
+    <a href="{{ shape.guides.hairstyles }}" target="_blank" rel="noopener noreferrer">{{ shape.label }} Face Hairstyles</a>
+    &middot;
+    <a href="{{ shape.guides.beards }}" target="_blank" rel="noopener noreferrer">Beard Styles Guide</a>
+  </footer>
+</article>
+{% else %}
+<p class="tfr-shape-guide__missing">Unknown face shape. Supported shapes: oval, round, square, heart, diamond, oblong.</p>
+{% endif %}

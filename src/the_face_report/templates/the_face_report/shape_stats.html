@@ -1,0 +1,25 @@
+<section class="tfr-shape-stats" data-tfr-widget="shape-stats">
+  <h2>Face Shape Distribution Benchmark ({{ stats.range_label }})</h2>
+  <p>Based on {{ stats.total_analyses }} face shape analyses run on <a href="{{ stats.source_url }}" target="_blank" rel="noopener noreferrer">The Face Report</a> (CC-BY 4.0, DOI <a href="{{ stats.doi_url }}" target="_blank" rel="noopener noreferrer">{{ stats.doi }}</a>).</p>
+
+  <table class="tfr-shape-stats__table">
+    <thead>
+      <tr>
+        <th>Face Shape</th>
+        <th>Analyses</th>
+        <th>Share (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in stats.shapes %}
+        <tr>
+          <td>{{ row.label }}</td>
+          <td>{{ row.analyses }}</td>
+          <td>{{ row.share_percent }}%</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="tfr-shape-stats__note"><small>{{ stats.note }}</small></p>
+</section>

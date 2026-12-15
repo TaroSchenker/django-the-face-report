@@ -1,0 +1,13 @@
+<section class="tfr-shape-list" data-tfr-widget="shape-list">
+  <h2>Face Shapes Overview</h2>
+  <ul>
+    {% for shape in shapes %}
+      <li>
+        <h3>{{ shape.label }} ({{ shape.share_percent }}%)</h3>
+        <p>{{ shape.description }}</p>
+        <p><strong>Best eyewear:</strong> {{ shape.eyewear.best|join:", " }}</p>
+        <p><a href="{{ shape.guides.eyewear }}" target="_blank" rel="noopener noreferrer">Eyewear guide</a></p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

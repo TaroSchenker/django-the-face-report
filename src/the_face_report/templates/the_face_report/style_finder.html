@@ -1,0 +1,43 @@
+<section class="tfr-style-finder" data-tfr-widget="style-finder">
+  <header class="tfr-style-finder__header">
+    <h2>Face Shape Style Finder</h2>
+    <p>Answer four proportion questions to match eyewear, haircut, and beard styling guidance.</p>
+  </header>
+
+  {% if error %}
+    <p class="tfr-style-finder__error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  <form method="get" action="{{ action_url|default:'' }}" class="tfr-style-finder__form">
+    {% for question in questions %}
+      <fieldset class="tfr-style-finder__question">
+        <legend>{{ forloop.counter }}. {{ question.title }}</legend>
+        {% for option in question.options %}
+          <label class="tfr-style-finder__option">
+            <input type="radio" name="{{ question.key }}" value="{{ forloop.counter0 }}" required>
+            <span>{{ option }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% endfor %}
+    <button type="submit" class="tfr-style-finder__submit">Find Style Guide</button>
+  </form>
+
+  {% if result %}
+    <div class="tfr-style-finder__result" data-tfr-key="{{ result.key }}">
+      <h3>Suggested Shape: {{ result.primary.label }}{% if result.secondary %} (borderline {{ result.secondary.label }}){% endif %}</h3>
+      <p>{{ result.primary.description }}</p>
+      <p><strong>Best eyewear frames:</strong> {{ result.primary.eyewear.best|join:", " }}</p>
+      <p><strong>Hairstyle principle:</strong> {{ result.primary.hairstyles.principle }}</p>
+      <p>
+        <a href="{{ result.primary.guides.eyewear }}" target="_blank" rel="noopener noreferrer">Full {{ result.primary.label }} eyewear guide</a>
+        &middot;
+        <a href="{{ result.primary.guides.tool }}" target="_blank" rel="noopener noreferrer">Run photo analysis on The Face Report</a>
+      </p>
+    </div>
+  {% endif %}
+
+  <footer class="tfr-style-finder__footer">
+    <small>Proportion styling data by <a href="https://thefacereport.com/" target="_blank" rel="noopener noreferrer">The Face Report</a>.</small>
+  </footer>
+</section>
